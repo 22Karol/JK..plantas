@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantas com Flores - JK Plantas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2d5016, #4a7c59);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: #90EE90;
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: "🌿";
+            margin-right: 10px;
+            font-size: 2.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #90EE90;
+        }
+
+        .cart-btn {
+            background: #90EE90;
+            color: #2d5016;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #d63384, #e91e63);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+
+        .breadcrumb-nav a {
+            color: #4a7c59;
+            text-decoration: none;
+        }
+
+        .breadcrumb-nav a:hover {
+            color: #2d5016;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2d5016;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            color: #2d5016;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4a7c59;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #4a7c59;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #2d5016;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #90EE90;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #90EE90;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">JK Plantas</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="index.html#produtos">Produtos</a></li>
+                <li><a href="categorias.html">Categorias</a></li>
+                <li><a href="index.html#sobre">Sobre</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+            </ul>
+            <button class="cart-btn" onclick="alert('Funcionalidade do carrinho em desenvolvimento!')">
+                🛒 Carrinho (0)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>🌺 Plantas com Flores</h1>
+            <p>Adicione cor e beleza ao seu ambiente com nossas plantas floríferas selecionadas</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="index.html">Início</a>
+                <span>></span>
+                <a href="categorias.html">Categorias</a>
+                <span>></span>
+                <span>Plantas com Flores</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Nossa Coleção de Plantas com Flores</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="/images/flor-branca.png" alt="Orquídea Branca" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Orquídea Branca</h3>
+                        <p class="product-description">Orquídea elegante com flores brancas delicadas e pétalas onduladas. Uma verdadeira joia para colecionadores.</p>
+                        <div class="product-price">R$ 149,90</div>
+                        <button class="add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="/placeholder.svg?height=280&width=320" alt="Lírio da Paz" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Lírio da Paz</h3>
+                        <p class="product-description">Planta com flores brancas elegantes e excelente purificadora de ar. Indica quando precisa de água.</p>
+                        <div class="product-price">R$ 55,90</div>
+                        <button class="add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="/placeholder.svg?height=280&width=320" alt="Antúrio Vermelho" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Antúrio Vermelho</h3>
+                        <p class="product-description">Planta tropical com flores vermelhas brilhantes em formato de coração. Floresce o ano todo.</p>
+                        <div class="product-price">R$ 79,90</div>
+                        <button class="add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="/placeholder.svg?height=280&width=320" alt="Violeta Africana" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Violeta Africana</h3>
+                        <p class="product-description">Pequena planta com flores delicadas em tons de roxo, rosa e branco. Perfeita para ambientes internos.</p>
+                        <div class="product-price">R$ 25,90</div>
+                        <button class="add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="/placeholder.svg?height=280&width=320" alt="Begônia" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Begônia</h3>
+                        <p class="product-description">Planta com flores abundantes em diversas cores. Ideal para vasos e jardineiras.</p>
+                        <div class="product-price">R$ 32,90</div>
+                        <button class="add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="/placeholder.svg?height=280&width=320" alt="Azaleia" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Azaleia</h3>
+                        <p class="product-description">Arbusto com floração exuberante em tons de rosa, branco e vermelho. Perfeita para jardins.</p>
+                        <div class="product-price">R$ 68,90</div>
+                        <button class="add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>JK Plantas</h4>
+                    <p>Transformando lares em oásis verdes há mais de 15 anos.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Categorias</h4>
+                    <a href="plantas-interior.html">Plantas de Interior</a>
+                    <a href="plantas-flores.html">Plantas com Flores</a>
+                    <a href="suculentas.html">Suculentas</a>
+                    <a href="arvores.html">Árvores Ornamentais</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>📞 (11) 98765-4321</p>
+                    <p>✉️ contato@jkplantas.com.br</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 JK Plantas. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
